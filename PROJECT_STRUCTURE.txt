@@ -1,0 +1,209 @@
+windows-desktop-utility/
+│
+├── README.md                          # Project overview and setup guide
+├── BUILD_STAGES.md                    # 9-stage build plan with timelines
+├── ARCHITECTURE.md                    # Detailed architecture documentation
+├── DESIGN_GUIDE.md                    # UI/UX design system and patterns
+│
+├── flutter_ui/                        # Flutter frontend (Stage 2, 4, 6, 8)
+│   ├── pubspec.yaml                   # Flutter dependencies
+│   ├── windows/                       # Windows-specific configuration
+│   ├── lib/
+│   │   ├── main.dart                  # App entry point
+│   │   ├── config/
+│   │   │   ├── theme.dart             # Design tokens, colors, typography
+│   │   │   ├── constants.dart         # App constants
+│   │   │   └── router.dart            # Navigation configuration
+│   │   ├── core/
+│   │   │   ├── ipc/
+│   │   │   │   ├── ipc_client.dart     # IPC communication handler
+│   │   │   │   ├── message_contract.dart # Message schemas (v1.0+)
+│   │   │   │   └── message_handler.dart
+│   │   │   ├── providers/
+│   │   │   │   ├── app_state.dart     # Global app state (Provider/Riverpod)
+│   │   │   │   └── error_handler.dart
+│   │   │   └── utils/
+│   │   │       ├── logger.dart
+│   │   │       └── formatting.dart
+│   │   ├── domain/
+│   │   │   ├── models/
+│   │   │   │   ├── disk_model.dart
+│   │   │   │   ├── package_model.dart
+│   │   │   │   ├── file_model.dart
+│   │   │   │   └── scan_result_model.dart
+│   │   │   └── repositories/
+│   │   │       ├── disk_repository.dart
+│   │   │       ├── package_repository.dart
+│   │   │       └── file_repository.dart
+│   │   ├── presentation/
+│   │   │   ├── widgets/
+│   │   │   │   ├── common/             # Reusable components (Stage 2)
+│   │   │   │   │   ├── buttons.dart
+│   │   │   │   │   ├── cards.dart
+│   │   │   │   │   ├── list_items.dart
+│   │   │   │   │   ├── modals.dart
+│   │   │   │   │   ├── loaders.dart
+│   │   │   │   │   ├── badges.dart
+│   │   │   │   │   └── toast.dart
+│   │   │   │   ├── states/            # State-specific UI (Stage 2)
+│   │   │   │   │   ├── empty_state.dart
+│   │   │   │   │   ├── loading_state.dart
+│   │   │   │   │   ├── error_state.dart
+│   │   │   │   │   └── partial_state.dart
+│   │   │   │   └── layouts/
+│   │   │   │       ├── main_layout.dart
+│   │   │   │       ├── responsive.dart
+│   │   │   │       └── padding_system.dart
+│   │   │   ├── screens/               # Feature screens
+│   │   │   │   ├── home_screen.dart
+│   │   │   │   ├── disk_scan_screen.dart          # Stage 3, 4
+│   │   │   │   ├── treemap_screen.dart            # Stage 4
+│   │   │   │   ├── packages_screen.dart           # Stage 5
+│   │   │   │   ├── package_detail_screen.dart     # Stage 5
+│   │   │   │   ├── package_removal_screen.dart    # Stage 7
+│   │   │   │   ├── file_deletion_screen.dart      # Stage 6
+│   │   │   │   └── settings_screen.dart
+│   │   │   └── dialogs/
+│   │   │       ├── confirmation_dialog.dart       # Stage 6, 7
+│   │   │       ├── progress_dialog.dart           # Stage 3, 6, 7
+│   │   │       └── details_dialog.dart
+│   │   └── data/
+│   │       └── local/
+│   │           └── preferences.dart
+│   └── test/                          # Flutter tests
+│       ├── widget_test.dart
+│       └── integration_test/
+│
+├── engine/                            # .NET 8 engine (Stage 1, 3, 5, 6, 7)
+│   ├── WinUtility.Engine.sln          # Visual Studio solution
+│   ├── WinUtility.Engine/             # Main engine project (.NET 8)
+│   │   ├── WinUtility.Engine.csproj
+│   │   ├── Program.cs                 # Entry point, JSON-RPC loop
+│   │   ├── Core/
+│   │   │   ├── IPC/
+│   │   │   │   ├── JsonRpcServer.cs    # Named pipe / stdio JSON-RPC handler
+│   │   │   │   ├── MessageContract.cs  # Message schemas (v1.0+)
+│   │   │   │   └── ElevationManager.cs # UAC elevation wrapper
+│   │   │   ├── Logging/
+│   │   │   │   └── Logger.cs
+│   │   │   └── Models/
+│   │   │       ├── ScanResult.cs
+│   │   │       ├── Package.cs
+│   │   │       └── FileOperation.cs
+│   │   ├── Modules/
+│   │   │   ├── DiskScanning/           # Stage 3
+│   │   │   │   ├── VolumeEnumerator.cs
+│   │   │   │   ├── DirectoryScanner.cs # Unelevated NTFS scanning
+│   │   │   │   ├── TreeBuilder.cs      # In-memory tree structure
+│   │   │   │   ├── QueryEngine.cs      # Pagination & sorting
+│   │   │   │   └── ScanCancellation.cs
+│   │   │   ├── PackageManagement/      # Stage 5, 7
+│   │   │   │   ├── PackageEnumerator.cs
+│   │   │   │   ├── ScopeDetector.cs    # User/Provisioned/Both
+│   │   │   │   └── PackageRemover.cs   # Elevated removal
+│   │   │   ├── FileOperations/         # Stage 6
+│   │   │   │   ├── FileFinder.cs
+│   │   │   │   ├── SecureDeleter.cs    # Secure deletion
+│   │   │   │   └── DeletionProgress.cs
+│   │   │   └── ErrorHandling/          # Stage 8
+│   │   │       ├── ExceptionHandler.cs
+│   │   │       └── RecoveryStrategies.cs
+│   │   └── Services/
+│   │       ├── Configuration/
+│   │       └── Interop/
+│   │           └── WindowsNative.cs    # P/Invoke declarations
+│   └── WinUtility.Tests/               # .NET unit tests
+│       ├── DiskScanningTests.cs
+│       ├── PackageManagementTests.cs
+│       └── IpcContractTests.cs
+│
+├── docs/
+│   ├── ARCHITECTURE.md                 # Detailed technical architecture
+│   ├── IPC_CONTRACT.md                 # Message schema documentation (v1.0+)
+│   ├── DESIGN_SYSTEM.md                # UI/UX design tokens
+│   ├── ELEVATION_STRATEGY.md           # UAC elevation flow documentation
+│   ├── SCANNING_STRATEGY.md            # Unelevated vs elevated scanning trade-off
+│   ├── TESTING_GUIDE.md                # Testing procedures & checklists
+│   ├── API_REFERENCE.md                # Engine API documentation
+│   └── TROUBLESHOOTING.md              # Known issues & solutions
+│
+├── tests/
+│   ├── integration/
+│   │   ├── ipc_communication_test.dart
+│   │   ├── disk_scan_e2e_test.dart
+│   │   ├── package_removal_e2e_test.dart
+│   │   └── file_deletion_e2e_test.dart
+│   ├── performance/
+│   │   ├── cold_start_benchmark.dart
+│   │   ├── scan_speed_benchmark.dart
+│   │   └── memory_profiling.dart
+│   └── ui/
+│       ├── component_tests.dart
+│       ├── screen_tests.dart
+│       └── dpi_scaling_test.dart
+│
+├── assets/
+│   ├── icons/                         # Icon set (consistent weight/style)
+│   │   ├── folder.svg
+│   │   ├── file.svg
+│   │   ├── package.svg
+│   │   ├── delete.svg
+│   │   ├── settings.svg
+│   │   └── ...
+│   ├── data/
+│   │   ├── packages_metadata.json      # Package details (not hardcoded)
+│   │   └── localization/
+│   │       ├── en_US.json
+│   │       └── ...
+│   └── docs/
+│       ├── user_guide.md
+│       └── help.md
+│
+├── scripts/
+│   ├── build.sh                       # Build both Flutter and .NET
+│   ├── build_flutter.sh               # Flutter build script
+│   ├── build_engine.sh                # .NET engine with NativeAOT
+│   ├── test.sh                        # Run all tests
+│   ├── lint.sh                        # Code quality checks
+│   └── package_release.sh             # Create release artifacts
+│
+└── ci_cd/
+    ├── .github/workflows/
+    │   ├── build.yml                  # Build pipeline
+    │   ├── test.yml                   # Test pipeline
+    │   └── release.yml                # Release pipeline
+    └── build_config.yaml              # Build configuration
+
+────────────────────────────────────────────────────────────────────
+
+Key Principles:
+
+1. SEPARATION OF CONCERNS
+   - Flutter UI: No Windows API, no system operations
+   - .NET Engine: No UI, headless, IPC-only
+   - Clear boundaries between layers
+
+2. SCALABILITY
+   - Metadata external (JSON), not hardcoded
+   - IPC contract versioned from start
+   - Tree data structure supports 1M+ files
+   - Progressive streaming avoids batch serialization
+
+3. DESIGN QUALITY
+   - Centralized design tokens (theme.dart)
+   - Reusable component library
+   - State-specific UI (empty, loading, error, partial)
+   - Consistent spacing, typography, iconography
+
+4. TESTABILITY
+   - Integration tests for IPC
+   - Unit tests for business logic
+   - Performance benchmarks
+   - UI component tests
+
+5. DOCUMENTATION
+   - Architecture decisions documented
+   - IPC contract versioned
+   - Design decisions explained
+   - API references complete
+

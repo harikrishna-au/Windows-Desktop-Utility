@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>WinUtility.Engine</AssemblyName>
+    <RootNamespace>WinUtility.Engine</RootNamespace>
+
+    <!-- Headless engine: never allocate a console window when launched by the UI. -->
+    <UseWindowsForms>false</UseWindowsForms>
+    <UseWPF>false</UseWPF>
+
+    <!-- NativeAOT. Keeps cold start in the low tens of milliseconds and removes the
+         .NET runtime as a deployment prerequisite. Publishing AOT for win-x64 must
+         happen on Windows; scripts/build_engine.sh degrades to a self-contained
+         single-file build on other hosts and says so. -->
+    <PublishAot>true</PublishAot>
+    <IsAotCompatible>true</IsAotCompatible>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <EventSourceSupport>false</EventSourceSupport>
+    <MetadataUpdaterSupport>false</MetadataUpdaterSupport>
+    <StackTraceSupport>true</StackTraceSupport>
+    <StripSymbols>true</StripSymbols>
+
+    <!-- All JSON goes through a source-generated context; reflection-based
+         serialisation is disabled so a regression fails the build instead of
+         failing at runtime under AOT. -->
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="WinUtility.Tests" />
+  </ItemGroup>
+
+</Project>

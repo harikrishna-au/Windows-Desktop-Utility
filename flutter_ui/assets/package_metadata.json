@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "packages": [
+    {
+      "packageIdPrefix": "Microsoft.MicrosoftSolitaireCollection",
+      "displayName": "Solitaire",
+      "description": "Classic card games — Klondike, Spider, FreeCell.",
+      "category": "Games"
+    },
+    {
+      "packageIdPrefix": "Clipchamp.Clipchamp",
+      "displayName": "Clipchamp",
+      "description": "Video editor that ships with Windows.",
+      "category": "Creativity"
+    },
+    {
+      "packageIdPrefix": "Microsoft.BingNews",
+      "displayName": "News",
+      "description": "Headlines and stories from Microsoft Start.",
+      "category": "Information"
+    },
+    {
+      "packageIdPrefix": "Microsoft.BingWeather",
+      "displayName": "Weather",
+      "description": "Local forecasts, maps, and severe alerts.",
+      "category": "Information"
+    },
+    {
+      "packageIdPrefix": "Microsoft.WindowsCalculator",
+      "displayName": "Calculator",
+      "description": "Standard, scientific, and programmer calculators.",
+      "category": "Utilities"
+    },
+    {
+      "packageIdPrefix": "Microsoft.ZuneMusic",
+      "displayName": "Media Player",
+      "description": "Play music and video from your library.",
+      "category": "Entertainment"
+    },
+    {
+      "packageIdPrefix": "Microsoft.Todos",
+      "displayName": "To Do",
+      "description": "Lists and reminders synced across devices.",
+      "category": "Productivity"
+    },
+    {
+      "packageIdPrefix": "Microsoft.MicrosoftStickyNotes",
+      "displayName": "Sticky Notes",
+      "description": "Quick notes that stay on the desktop.",
+      "category": "Productivity"
+    },
+    {
+      "packageIdPrefix": "Microsoft.XboxGamingOverlay",
+      "displayName": "Game Bar",
+      "description": "Capture, chat, and performance overlay while gaming.",
+      "category": "Games"
+    },
+    {
+      "packageIdPrefix": "Microsoft.WindowsMaps",
+      "displayName": "Maps",
+      "description": "Directions and offline maps.",
+      "category": "Travel"
+    }
+  ]
+}

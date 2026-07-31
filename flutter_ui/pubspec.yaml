@@ -1,0 +1,26 @@
+name: win_utility_ui
+description: "Windows Desktop Utility — Flutter UI process."
+publish_to: 'none'
+
+# Kept in step with engine/Directory.Build.props. The IPC contract version is separate and lives
+# in lib/core/ipc/ipc_contract.dart, where the conformance test compares it against the engine.
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+
+# No FFI, no platform channels, no plugins. The UI process reaches the engine through the pipe pair
+# that Process.start already gives it, so the whole IPC layer is plain Dart.
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/package_metadata.json
